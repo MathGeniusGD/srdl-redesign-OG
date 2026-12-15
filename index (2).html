@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091525" />
+    <title>Server Reunion Demonlist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.8.0/css/flag-icons.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#list" aria-label="Server Reunion Demonlist home"><img class="brand-mark" src="mathcube-logo.png" alt="" aria-hidden="true" /><span class="brand-wordmark"><span class="brand-title">SDL</span><small class="brand-version">v2.0.0</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="list">The List</button>
+        <button class="nav-item" data-page="players">Stats Viewer</button>
+        <button class="nav-item" data-page="coreboard">CoreBoard</button>
+        <button class="nav-item" data-page="roulette">Roulette</button>
+      </nav>
+      <div class="top-actions"><button id="theme-toggle" class="icon-button" aria-label="Toggle color theme">◐</button><a class="submit-button" href="https://discord.com/channels/707590556628287520/1575722503517511812" target="_blank" rel="noreferrer">Submit a record <span>↗</span></a></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="hero-loop.mp4" type="video/mp4" /></video>
+        <div class="hero-copy"><h1>SERVER REUNION<br /><span>DEMON LIST</span></h1><section class="list-editors" aria-label="List editors">
+            <ul>
+              <li><svg class="editor-icon editor-owner" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 7.5 12 12 4l4.5 8 4.5-3.5-2 11H5l-2-11Z"/><circle cx="3" cy="8" r="1.4"/><circle cx="12" cy="4" r="1.4"/><circle cx="21" cy="8" r="1.4"/></svg><span class="editor-copy"><b>MathGenius</b><small>Owner</small></span></li>
+              <li><svg class="editor-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6.5" r="3.2"/><path d="M2.5 20v-1.4a6.5 6.5 0 0 1 11-4.7"/><path d="m18 11 4 1.6v3.5c0 2.7-1.7 4.6-4 5.7-2.3-1.1-4-3-4-5.7v-3.5l4-1.6Z"/><path d="m16.5 16.2 1.1 1.1 2-2.2"/></svg><span class="editor-copy"><b>FireXY</b><small>Moderator</small></span></li>
+              <li><svg class="editor-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6.5" r="3.2"/><path d="M2.5 20v-1.4a6.5 6.5 0 0 1 11-4.7"/><path d="m18 11 4 1.6v3.5c0 2.7-1.7 4.6-4 5.7-2.3-1.1-4-3-4-5.7v-3.5l4-1.6Z"/><path d="m16.5 16.2 1.1 1.1 2-2.2"/></svg><span class="editor-copy"><b>Iconic</b><small>Moderator</small></span></li>
+              <li><svg class="editor-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20v-1.3a6.5 6.5 0 0 1 13 0V20Z"/></svg><span class="editor-copy"><b>ProudGiraffe</b><small>Helper</small></span></li>
+              <li><svg class="editor-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 20v-1.3a6.5 6.5 0 0 1 13 0V20Z"/></svg><span class="editor-copy"><b>Draconyx</b><small>Helper</small></span></li>
+            </ul>
+          </section><div class="hero-actions"><button class="primary-button" data-jump="list">Explore the list <span>↓</span></button><button class="text-button" data-page="players">Open Stats Viewer <span>→</span></button></div></div>
+        <div class="hero-stats"><div class="stat-card"><span>RANKED LEVELS</span><strong id="hero-level-count">—</strong><small>from the current SRDL list</small></div><div class="stat-card"><span>TRACKED PLAYERS</span><strong id="hero-player-count">—</strong><small>with a listed record</small></div><div class="stat-card"><span>RECORDS &amp; VERIFICATIONS</span><strong id="hero-record-count">—</strong><small>completions, verifications, and progress</small></div><div class="stat-card accent-stat"><span>TOP OF THE LIST</span><strong id="hero-top-level">Loading…</strong><small id="hero-top-caption">loading current SRDL data</small></div></div>
+      </section>
+
+      <section class="page-shell list-view" id="list">
+        <section class="content-heading"><div><h2 id="section-title">The Demonlist</h2><p id="section-subtitle">Browse every ranked level, its records, and point value.</p></div></section>
+        <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search levels or creators…" /></label><div class="filters" id="filters"><button class="filter active" data-filter="all">All levels <i id="filter-all-count">—</i></button><button class="filter" data-filter="top75">Main <i>1–75</i></button><button class="filter" data-filter="extended">Extended <i>76–300</i></button><button class="filter" data-filter="rest">Legacy <i>301+</i></button></div><label class="sort-control"><span>Sort</span><select class="sort-select" id="sort-select" aria-label="Sort levels"><option value="rank-asc">Rank: lowest first</option><option value="rank-desc">Rank: highest first</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="victors-desc">Victors: most first</option><option value="victors-asc">Victors: fewest first</option></select></label></div>
+        <section class="table-card"><div class="table-head"><span>RANK</span><span>LEVEL</span><span>POINTS</span><span>VICTORS</span></div><div id="level-list" class="level-list"><div class="loading-panel"><span class="loading-spinner"></span><b>Loading the full SRDL list</b><span id="load-progress">Connecting to the current list…</span></div></div><div class="list-footer">Showing <b id="shown-count">0</b> of <b id="total-count">0</b> levels <span>·</span> Select any level to see full-screen details</div></section>
+      </section>
+
+      <section class="players-view page-shell hidden" id="players"><div class="content-heading"><div><h2>Stats Viewer</h2><p>Explore every player’s completions and progress, ranked by list points.</p></div></div><div class="player-board"><div class="player-panel"><div class="player-table-heading">PLAYER RANKINGS</div><div class="player-table" id="player-list"></div></div><div class="player-profile" id="player-profile"><div class="empty-state">Loading player records…</div></div></div></section>
+
+      <section class="coreboard-view page-shell hidden" id="coreboard"><div class="content-heading"><div><h2>CoreBoard</h2><p>Ranks players by their strongest fractional placements, with progress-adjusted points shown alongside.</p></div><span class="updated">TOP 10 ACHIEVEMENTS · LOWER CORE SCORE IS STRONGER</span></div><div class="coreboard-intro"><div class="coreboard-method"><div class="eyebrow">HOW THE SCORE WORKS</div><h3>Ten best achievements. One Core Score.</h3><p>Each player's ten strongest distinct achievements are converted to fractional placements and combined with the original inverse cube root mean. Lower Core Scores rank higher. CoreBoard Points are displayed separately for these same records.</p></div><div class="coreboard-note"><span class="note-icon">↘</span><div><b>Progress point rule</b><p>There is no qualify cutoff. Progress earns points proportionally up to 90% of the level value at 99%; a 100% clear earns the full value. Fractional placements continue to determine Core Score.</p></div></div></div><div class="coreboard-table-wrap"><div class="coreboard-table-head"><span>RANK</span><span>PLAYER</span><span>CORE SCORE</span><span>CORE POINTS</span><span>TOP 10 ACHIEVEMENTS</span></div><div id="coreboard-list"><div class="loading-panel">Loading SRDL player data…</div></div></div><p class="coreboard-footnote">Core Score keeps the original fractional-placement formula. CoreBoard Points show the progress-adjusted value of each counted achievement; they do not replace the Core Score.</p></section>
+
+      <section class="roulette-view page-shell hidden" id="roulette"><div class="roulette-box"><h2>SDL Roulette</h2><p>Let the current list choose your next level.</p><div class="roulette-result" id="roulette-result">Ready when you are</div><button class="primary-button" id="spin">Spin the list <span>⟳</span></button></div></section>
+    </main>
+
+    <div class="coreboard-modal" id="coreboard-modal" aria-hidden="true"><button class="modal-scrim" id="coreboard-modal-scrim" aria-label="Close CoreBoard profile"></button><section class="coreboard-dialog" role="dialog" aria-modal="true" aria-labelledby="coreboard-profile-title"><button class="modal-close" id="coreboard-modal-close" aria-label="Close CoreBoard profile">×</button><div class="coreboard-detail-body" id="coreboard-profile-content"></div></section></div>
+
+    <div class="level-modal" id="level-modal" aria-hidden="true"><button class="modal-scrim" id="modal-scrim" aria-label="Close level details"></button><section class="level-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-name"><button class="modal-close" id="modal-close" aria-label="Close level details">×</button><div class="detail-cover"><img class="detail-cover-thumb" id="detail-cover-thumb" alt="" /></div><div class="detail-body"><div class="detail-rank"><span id="detail-rank" class="detail-placement-badge">#1</span></div><div class="detail-title-row"><div class="detail-title-copy"><h2 id="detail-name">Level name</h2><p class="byline">by <b id="detail-creator">Creator</b></p></div><div class="detail-title-side"><div class="detail-points"><b id="detail-points">—</b> <span class="points-unit">pts</span></div><div class="verified-by" id="verified-by"><span class="verified-icon" aria-hidden="true"><span class="clean-check"></span></span><span>Verified by <b id="detail-verifier">—</b></span></div></div></div><div class="detail-meta"><div><span>QUALIFY</span><b id="detail-qualify">—</b><small class="qualify-points hidden" id="qualify-points"></small></div><div><span>LEVEL ID</span><b id="detail-id">—</b><button class="copy-id-button" id="copy-id-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M16 5V4.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v12A1.5 1.5 0 0 0 4.5 18H6"/></svg><span id="copy-id-label">Click to copy</span></button></div><div><span>RECORDS</span><b id="detail-record-count">—</b></div></div><div class="verification-player hidden" id="verification-player"><iframe id="verification-iframe" title="Level verification video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><div class="detail-divider"></div><div class="records-title"><h3 id="records-title">Records (0)</h3><span class="record-hint">Completions and Qualifying Progress</span></div><div id="detail-records" class="detail-records"></div><a class="watch-button hidden" id="watch-button" target="_blank" rel="noreferrer">▶ &nbsp; Watch verification</a></div></section></div>
+
+    <footer><span>SERVER REUNION DEMONLIST</span><span>Created by MathGenius · JavaScript and some CSS assistance from GPT-6 Luna · Inspired by <a class="inspiration-link" href="https://demonlist.org/" target="_blank" rel="noopener noreferrer">Global Demonlist</a> and <a class="inspiration-link" href="https://worldmobilelist.com/" target="_blank" rel="noopener noreferrer">World Mobile List</a></span><a href="#top">Back to top ↑</a></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
